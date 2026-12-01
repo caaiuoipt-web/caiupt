@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAIUPT - Weather</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#25105b,#713acb,#bd83ed);
+ color:white;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+}
+.container{
+ width:100%;max-width:420px;
+ background:#ffffff18;
+ border:1px solid #ffffff40;
+ border-radius:22px;
+ padding:25px;
+ box-shadow:0 10px 35px #0004;
+}
+h1{text-align:center;margin-bottom:5px}
+.sub{text-align:center;color:#e6d9ff;font-size:13px}
+label{display:block;margin:20px 0 8px}
+select,input,button{
+ width:100%;padding:14px;
+ border:0;border-radius:12px;
+ font-size:15px;
+}
+select,input{background:white;color:#333}
+button{
+ margin-top:20px;
+ background:#ffcf62;
+ color:#38205d;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:active{opacity:.8}
+.status{
+ margin-top:20px;
+ padding:15px;
+ background:#ffffff18;
+ border-radius:12px;
+ text-align:center;
+ line-height:1.6;
+}
+.footer{text-align:center;font-size:12px;margin-top:20px;color:#e6d9ff}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>☁️ CAIUPT</h1>
+<div class="sub">PLAY TOGETHER WEATHER CENTER</div>
+
+<label>🌦️ Chọn thời tiết</label>
+<select id="weather">
+<option value="Nắng">☀️ Nắng</option>
+<option value="Mưa">🌧️ Mưa</option>
+<option value="Tuyết">❄️ Tuyết</option>
+<option value="Cầu vồng">🌈 Cầu vồng</option>
+<option value="Sao băng">🌠 Sao băng</option>
+</select>
+
+<label>👤 Tên nhân vật</label>
+<input id="username" placeholder="Nhập tên nhân vật">
+
+<button onclick="createRequest()">TẠO YÊU CẦU</button>
+
+<div class="status" id="status">
+🌐 Hệ thống đang chờ yêu cầu
+</div>
+
+<div class="footer">CAIUPT WEB © 2026</div>
+</div>
+<script>
+function createRequest(){
+ const name=document.getElementById('username').value.trim();
+ const weather=document.getElementById('weather').value;
+ const status=document.getElementById('status');
+ if(!name){
+ status.innerHTML="⚠️ Vui lòng nhập tên nhân vật!";
+ return;
+ }
+ status.innerHTML="✅ Đã tạo yêu cầu demo!<br>Tên: "+
+ name+"<br>Thời tiết: "+weather+
+ "<br><small>Chưa kết nối máy chủ Play Together.</small>";
+}
+</script>
+</body>
+  </html>
+  
